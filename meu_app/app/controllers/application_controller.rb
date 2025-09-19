@@ -1,4 +1,9 @@
 class ApplicationController < ActionController::Base
-  before_action :authenticate_admin!
-  allow_browser versions: :modern
+  layout :layout_by_resource
+
+  private
+
+  def layout_by_resource
+    devise_controller? ? "devise" : "application"
+  end
 end
